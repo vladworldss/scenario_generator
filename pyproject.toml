@@ -1,0 +1,43 @@
+[tool.poetry]
+name = "scenario_generator"
+version = "0.1.0"
+description = "A Python script for generating scenarios from subtitles and scripts using a fine-tuned GPT-2 model."
+authors = ["Your Name <your.email@example.com>"]
+license = "MIT"
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = "^3.12"
+pandas = "^2.2.2"
+aiohttp = "^3.10.5"
+beautifulsoup4 = "^4.12.3"
+matplotlib = "^3.9.2"
+accelerate = "^1.9.0"
+transformers = "^4.54.1"
+torch = "^2.7.1"
+
+[tool.poetry.dev-dependencies]
+pytest = "^8.3.2"
+black = "^24.8.0"
+flake8 = "^7.1.1"
+isort = "^5.13.2"
+
+[build-system]
+requires = ["poetry-core>=1.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.black]
+line-length = 88
+target-version = ['py312']
+
+[tool.isort]
+profile = "black"
+multi_line_output = 3
+include_trailing_comma = true
+line_length = 88
+
+[tool.pytest.ini_options]
+minversion = "6.0"
+addopts = "-ra -q"
+testpaths = ["tests"]
+
