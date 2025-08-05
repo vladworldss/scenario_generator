@@ -15,29 +15,46 @@ matplotlib = "^3.9.2"
 accelerate = "^1.9.0"
 transformers = "^4.54.1"
 torch = "^2.7.1"
+pydantic = "^2.11.7"
 
 [tool.poetry.dev-dependencies]
 pytest = "^8.3.2"
 black = "^24.8.0"
 flake8 = "^7.1.1"
 isort = "^5.13.2"
+mypy = "^1.14.0"
+
+[tool.mypy]
+allow_redefinition = true
+ignore_missing_imports = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+check_untyped_defs = true
+disallow_untyped_defs = true
+disallow_untyped_calls = true
+disallow_incomplete_defs = true
+warn_no_return = false
+exclude = [
+    '^tests/',
+    '^whitelist\.py$',
+]
+plugins = 'pydantic.mypy'
+
+
+[tool.black]
+line-length = 120
+target-version = ['py312']
+skip-string-normalization = true
+
+[tool.isort]
+profile = "black"
+line_length = 120
+force_grid_wrap = 0
+multi_line_output = 3
+use_parentheses = true
+include_trailing_comma = true
+lines_between_types = 1
 
 [build-system]
 requires = ["poetry-core>=1.0.0"]
 build-backend = "poetry.core.masonry.api"
-
-[tool.black]
-line-length = 88
-target-version = ['py312']
-
-[tool.isort]
-profile = "black"
-multi_line_output = 3
-include_trailing_comma = true
-line_length = 88
-
-[tool.pytest.ini_options]
-minversion = "6.0"
-addopts = "-ra -q"
-testpaths = ["tests"]
-
