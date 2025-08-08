@@ -5,6 +5,8 @@ import logging
 
 from pydantic import BaseModel, ConfigDict
 
+from secrets import HF_TOKEN
+
 BASE_DIR = pathlib.Path(__file__).parent
 
 
@@ -25,6 +27,7 @@ class SubtitlesParserSettings(ImmutableBaseModel):
 
 
 class DatasetConfig(ImmutableBaseModel):
+    token: str | None
     model_output_dir: str
     fine_tuned_model_output_dir: str
 
@@ -43,6 +46,7 @@ def get_settings() -> Settings:
             output_dir=os.path.join(BASE_DIR, "subtitles/output"),
         ),
         dataset=DatasetConfig(
+            token=HF_TOKEN,
             model_output_dir=os.path.join(BASE_DIR, "dataset/model_output"),
             fine_tuned_model_output_dir=os.path.join(BASE_DIR, "dataset/fine_tuned_model"),
         ),
